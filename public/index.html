@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowGrid — Project & Task Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FG<span class="dot">.</span></div>
+      <div>
+        <h1>FlowGrid</h1>
+        <p class="sub">Plan. Track. Ship.</p>
+      </div>
+    </div>
+    <button id="new-project-btn" class="btn-primary">+ New Project</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Projects</h3>
+      <div id="project-list" class="project-list"></div>
+    </aside>
+
+    <section class="board-area">
+      <div class="board-header">
+        <div>
+          <h2 id="active-project-name">Select a project</h2>
+          <p id="active-project-desc" class="muted"></p>
+        </div>
+        <button id="new-task-btn" class="btn-accent">+ Add Task</button>
+      </div>
+
+      <div class="columns">
+        <div class="col">
+          <div class="col-head"><span>Todo</span><span id="count-Todo" class="pill">0</span></div>
+          <div id="col-Todo" class="task-list"></div>
+        </div>
+        <div class="col">
+          <div class="col-head"><span>In Progress</span><span id="count-In Progress" class="pill">0</span></div>
+          <div id="col-In Progress" class="task-list"></div>
+        </div>
+        <div class="col">
+          <div class="col-head"><span>Done</span><span id="count-Done" class="pill">0</span></div>
+          <div id="col-Done" class="task-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-modal">
+    <h3>Create Project</h3>
+    <form id="project-form">
+      <input id="proj-name" placeholder="Project name" required />
+      <textarea id="proj-desc" rows="2" placeholder="Short description"></textarea>
+      <div class="modal-actions">
+        <button type="button" onclick="document.getElementById('project-modal').close()" class="btn-ghost">Cancel</button>
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="task-modal">
+    <h3>Add Task</h3>
+    <form id="task-form">
+      <input id="task-title" placeholder="Task title" required />
+      <input id="task-assignee" placeholder="Assignee (e.g. Bharath)" />
+      <select id="task-priority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="High">High Priority</option>
+      </select>
+      <select id="task-status">
+        <option value="Todo">Todo</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Done">Done</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" onclick="document.getElementById('task-modal').close()" class="btn-ghost">Cancel</button>
+        <button type="submit" class="btn-primary">Add Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
